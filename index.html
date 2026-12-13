@@ -1,0 +1,1161 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+    
+    
+    <title>RapliAmanahGoat</title>
+<meta name="claude:search" content="Website peternakan kambing dan domba RapliAmanahGoat di Tanjung Morawa, Deli Serdang. Berisi katalog kambing dan domba untuk Qurban, indukan dan pedaging dengan filter kategori dan umur, kalkulator estimasi biaya, serta tombol pesan lewat WhatsApp. Tampilan hijau hutan dan krem.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B4332',
+                            light: '#2D6A4F',
+                            dark: '#081C15',
+                            soft: '#D8F3DC'
+                        },
+                        cream: {
+                            DEFAULT: '#FDFBF7',
+                            dark: '#F4EFE6',
+                            border: '#E6DEC8'
+                        },
+                        gold: {
+                            DEFAULT: '#D4A373',
+                            light: '#E9C46A',
+                            dark: '#B07D4B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animasi halus untuk emblem hero */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4.5s ease-in-out infinite;
+        }
+        /* Pola latar organik halus */
+        .bg-farm-pattern {
+            background-image: radial-gradient(#2D6A4F 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+        }
+            body:not(.admin-mode) .admin-only{display:none!important}
+    </style>
+
+<style>:root{color-scheme:light}html,body{background:#FDFBF7;color:#292524}</style>
+
+<div class="bg-cream text-stone-800 font-sans antialiased selection:bg-forest selection:text-cream" style="background:#FDFBF7">
+
+    <!-- Hidden Input File untuk Upload Logo -->
+    <input type="file" id="logoFileInput" accept="image/*" class="hidden">
+    <!-- Hidden Input File untuk Upload Foto Kambing -->
+    <input type="file" id="goatFileInput" accept="image/*" class="hidden">
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toastNotification" class="fixed top-20 right-4 z-[60] transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-forest text-cream px-5 py-3.5 rounded-2xl shadow-2xl border border-gold/40 flex items-center gap-3 max-w-sm">
+            <span id="toastIcon" class="w-7 h-7 rounded-full bg-gold text-forest-dark flex items-center justify-center font-bold text-sm shrink-0">✓</span>
+            <p id="toastMessage" class="text-sm font-medium leading-snug">Berhasil diperbarui!</p>
+        </div>
+    </div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-cream-border shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand & Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div id="navLogoContainer" class="w-12 h-12 rounded-full overflow-hidden shadow-md ring-2 ring-gold/60 group-hover:scale-105 transition-transform bg-[#16273B] flex items-center justify-center shrink-0">
+                        <!-- Emblem SVG akan dirender oleh JS -->
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl sm:text-2xl text-forest tracking-tight block leading-none">
+                            Rapli<span class="text-gold-dark">Amanah</span>Goat
+                        </span>
+                        <span class="text-[11px] font-medium text-forest-light tracking-wider uppercase block mt-0.5">
+                            Peternakan Kambing & Domba
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-700">
+                    <a href="#beranda" class="hover:text-forest transition-colors">Beranda</a>
+                    <a href="#keunggulan" class="hover:text-forest transition-colors">Keunggulan</a>
+                    <a href="#katalog" class="hover:text-forest transition-colors">Katalog Ternak</a>
+                    <a href="#kalkulator" class="hover:text-forest transition-colors">Kalkulator Biaya</a>
+                    <a href="#kontak" class="hover:text-forest transition-colors">Lokasi & Kontak</a>
+                </nav>
+
+                <!-- CTA Desktop & Tombol Menu Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/6285377389232?text=Assalamualaikum%20RapliAmanahGoat,%20saya%20ingin%20bertanya%20tentang%20stok%20kambing/domba." target="_blank" rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-light text-cream font-semibold text-sm px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        Chat WhatsApp
+                    </a>
+                    <button id="mobileMenuBtn" type="button" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-cream-dark text-forest hover:bg-forest hover:text-cream transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-cream-border px-4 pt-3 pb-5 space-y-2 shadow-lg">
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-cream-dark hover:text-forest">Beranda</a>
+            <a href="#keunggulan" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-cream-dark hover:text-forest">Keunggulan</a>
+            <a href="#katalog" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-cream-dark hover:text-forest">Katalog Ternak</a>
+            <a href="#kalkulator" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-cream-dark hover:text-forest">Kalkulator Biaya</a>
+            <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-stone-700 hover:bg-cream-dark hover:text-forest">Lokasi & Kontak</a>
+            <div class="pt-2">
+                <a href="https://wa.me/6285377389232?text=Assalamualaikum%20RapliAmanahGoat,%20saya%20ingin%20konsultasi%20pemilihan%20kambing." target="_blank" rel="noopener noreferrer"
+                   class="w-full flex items-center justify-center gap-2 bg-forest text-cream font-semibold py-3 rounded-xl shadow">
+                    Hubungi WhatsApp (0853-7738-9232)
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-forest-dark via-forest to-forest-light text-cream py-16 sm:py-24">
+        <div class="absolute inset-0 bg-farm-pattern opacity-15 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-forest-soft/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Teks Kiri -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-gold/40 text-gold-light px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-gold-light animate-ping"></span>
+                        Kandang Resmi Tanjung Morawa, Deli Serdang
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                        Ternak Berkah, <span class="text-gold-light italic">Amanah Disetiap Kambing</span>
+                    </h1>
+
+                    <p class="text-cream/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Penyedia kambing dan domba pilihan untuk kebutuhan <strong>Qurban</strong>, <strong>Indukan Unggul</strong>, maupun <strong>Pedaging Super</strong>. Dirawat dengan pakan hijauan alami dan jaminan kesehatan penuh di kandang kami.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#katalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-forest-dark font-bold px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all">
+                            Lihat Katalog Ternak
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <a href="#kontak" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-cream/30 text-cream font-semibold px-7 py-3.5 rounded-full transition-all">
+                            Survei Langsung ke Kandang
+                        </a>
+                    </div>
+
+                    <!-- Highlight Ringkas -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-light">100%</p>
+                            <p class="text-xs sm:text-sm text-cream/80">Sehat & Cukup Umur</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-light">1–4 Thn</p>
+                            <p class="text-xs sm:text-sm text-cream/80">Pilihan Usia Lengkap</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-light">Gratis</p>
+                            <p class="text-xs sm:text-sm text-cream/80">Titip Rawat Kandang</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Emblem Logo Kanan -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative group animate-float">
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-gold via-gold-light to-forest-soft rounded-full opacity-35 blur-xl group-hover:opacity-55 transition-opacity"></div>
+                        <div id="heroLogoContainer" onclick="triggerLogoUpload()" title="Klik untuk Upload / Ganti Logo"
+                             class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full overflow-hidden border-4 border-gold shadow-2xl bg-[#16273B] flex items-center justify-center cursor-pointer">
+                            <!-- Emblem SVG Utama dirender lewat JS -->
+                        </div>
+                    </div>
+
+                    <!-- Tombol Upload / Ganti Logo & Reset Logo -->
+                    <div class="admin-only mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                        <button type="button" onclick="triggerLogoUpload()"
+                                class="inline-flex items-center gap-2 bg-cream text-forest hover:bg-gold hover:text-forest-dark font-semibold text-xs sm:text-sm px-4 py-2 rounded-full shadow-md transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            Upload / Ganti Logo
+                        </button>
+                        <button type="button" id="btnResetLogo" onclick="resetLogo()"
+                                class="hidden inline-flex items-center gap-1.5 bg-white/15 hover:bg-red-600/80 text-cream font-medium text-xs sm:text-sm px-3.5 py-2 rounded-full border border-white/25 transition-all">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                            Reset Logo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KEUNGGULAN (3 KARTU) ==================== -->
+    <section id="keunggulan" class="py-16 sm:py-20 bg-cream-dark border-b border-cream-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Mengapa Memilih Kami</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Komitmen Amanah & Kualitas Ternak</h2>
+                <p class="text-stone-600 mt-3 text-sm sm:text-base">
+                    Setiap kambing dan domba di <strong>RapliAmanahGoat</strong> dipelihara dengan standar kebersihan dan nutrisi terbaik demi kepuasan dan keberkahan Anda.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Kartu 1 -->
+                <div class="bg-cream rounded-3xl p-7 border border-cream-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-forest text-gold-light flex items-center justify-center mb-5 shadow-md">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Pakan Hijauan Segar</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Ternak diberi asupan rumput hijauan segar pilihan, daun-daunan alami, serta konsentrat bernutrisi tinggi sehingga daging lebih padat, sehat, dan tidak berbau prengus.
+                    </p>
+                </div>
+
+                <!-- Kartu 2 -->
+                <div class="bg-cream rounded-3xl p-7 border border-cream-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-forest text-gold-light flex items-center justify-center mb-5 shadow-md">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-forest mb-2.5">100% Sehat & Sesuai Syariat Qurban</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Pemeriksaan fisik dan kesehatan rutin memastikan hewan bebas cacat, aktif, lincah, serta memenuhi batas usia syariat untuk ibadah Qurban Anda.
+                    </p>
+                </div>
+
+                <!-- Kartu 3 -->
+                <div class="bg-cream rounded-3xl p-7 border border-cream-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-forest text-gold-light flex items-center justify-center mb-5 shadow-md">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-forest mb-2.5">Gratis Titip Rawat & Pilih Langsung di Kandang</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Anda bebas datang langsung ke kandang kami di Tanjung Morawa untuk memilih dan menandai hewan pilihan Anda, serta gratis biaya titip rawat hingga hari pengambilan.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KATALOG TERNAK (7 ITEM) ==================== -->
+    <section id="katalog" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Katalog -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Pilihan Terbaik Kandang Kami</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Katalog Kambing & Domba</h2>
+                <p class="text-stone-600 mt-3 text-sm sm:text-base">
+                    Tersedia pilihan khusus Qurban dan Indukan/Pedaging berkualitas dengan rentang usia 1 hingga 4 tahun. Foto ternak mengikuti stok kandang terbaru kami.
+                </p>
+            </div>
+
+            <!-- Bar Kontrol Filter Ganda -->
+            <div class="bg-cream-dark border border-cream-border rounded-3xl p-4 sm:p-6 mb-10 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <!-- Filter Kategori -->
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Filter Kategori:</span>
+                        <div class="flex flex-wrap gap-2" id="categoryFilterGroup">
+                            <button type="button" data-cat="all" class="cat-btn active bg-forest text-cream px-4 py-2 rounded-full text-xs sm:text-sm font-semibold shadow-sm transition-all">
+                                Semua (7)
+                            </button>
+                            <button type="button" data-cat="qurban" class="cat-btn bg-cream text-stone-700 hover:bg-forest/10 border border-cream-border px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+                                Khusus Qurban (Rp1,5 - 3,5 Jt)
+                            </button>
+                            <button type="button" data-cat="reguler" class="cat-btn bg-cream text-stone-700 hover:bg-forest/10 border border-cream-border px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+                                Indukan & Pedaging (Rp1,5 - 4,5 Jt)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Rentang Umur -->
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Filter Rentang Umur:</span>
+                        <div class="flex flex-wrap gap-2" id="ageFilterGroup">
+                            <button type="button" data-age="all" class="age-btn active bg-gold text-forest-dark px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-sm transition-all">
+                                Semua Umur
+                            </button>
+                            <button type="button" data-age="young" class="age-btn bg-cream text-stone-700 hover:bg-gold/20 border border-cream-border px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+                                1 – 2 Tahun
+                            </button>
+                            <button type="button" data-age="mature" class="age-btn bg-cream text-stone-700 hover:bg-gold/20 border border-cream-border px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all">
+                                2,5 – 4 Tahun
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Katalog -->
+            <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Kartu dirender secara dinamis oleh JavaScript -->
+            </div>
+
+            <!-- Pesan Kosong Saat Filter Tidak Cocok -->
+            <div id="emptyFilterState" class="hidden text-center py-14 bg-cream-dark rounded-3xl border border-cream-border">
+                <p class="font-serif text-xl font-bold text-forest">Tidak ada ternak yang sesuai kombinasi filter ini.</p>
+                <p class="text-sm text-stone-600 mt-1 mb-4">Silakan ubah pilihan kategori atau rentang umur di atas.</p>
+                <button type="button" onclick="resetFilters()" class="bg-forest text-cream px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-forest-light transition-colors">
+                    Tampilkan Semua Ternak
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KALKULATOR ESTIMASI BIAYA ==================== -->
+    <section id="kalkulator" class="py-16 sm:py-20 bg-forest text-cream relative overflow-hidden">
+        <div class="absolute inset-0 bg-farm-pattern opacity-10 pointer-events-none"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-light">Simulasi Anggaran</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Kalkulator Estimasi Biaya Ternak</h2>
+                <p class="text-cream/85 text-sm sm:text-base mt-2">
+                    Hitung perkiraan anggaran pembelian kambing atau domba sesuai kebutuhan Qurban maupun budidaya Anda, lalu kirim rinciannya langsung ke WhatsApp kami.
+                </p>
+            </div>
+
+            <div class="bg-cream text-stone-800 rounded-3xl p-6 sm:p-10 shadow-2xl border border-gold/40">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Form Input Kalkulator -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div>
+                            <label for="calcTier" class="block text-sm font-bold text-forest mb-2">Pilih Jenis / Kelas Kambing & Domba</label>
+                            <select id="calcTier" class="w-full rounded-2xl border border-cream-border bg-cream-dark px-4 py-3.5 text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-forest">
+                                <option value="1500000" data-label="Domba Muda Siap Qurban (1 Thn)">Rp1.500.000 — Domba Muda Siap Qurban (1 Thn)</option>
+                                <option value="1850000" data-label="Domba Putih Lincah Sehat (1,5 Thn)">Rp1.850.000 — Domba Putih Lincah Sehat (1,5 Thn)</option>
+                                <option value="2500000" data-label="Domba Putih Berbulu Lebat (1,5 Thn)" selected>Rp2.500.000 — Domba Putih Berbulu Lebat (1,5 Thn)</option>
+                                <option value="2750000" data-label="Domba Pedaging Gemuk Pakan Hijauan (2 Thn)">Rp2.750.000 — Domba Pedaging Gemuk Pakan Hijauan (2 Thn)</option>
+                                <option value="3500000" data-label="Kambing Pejantan Tanduk Gagah Qurban (2,5 Thn)">Rp3.500.000 — Kambing Pejantan Tanduk Gagah Qurban (2,5 Thn)</option>
+                                <option value="4000000" data-label="Kambing Peranakan Etawa (PE) Putih Super (3 Thn)">Rp4.000.000 — Kambing Peranakan Etawa (PE) Putih Super (3 Thn)</option>
+                                <option value="4500000" data-label="Indukan Domba Super + Anak Kembar (4 Thn)">Rp4.500.000 — Indukan Domba Super + Anak Kembar (4 Thn)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="calcQty" class="block text-sm font-bold text-forest mb-2">Jumlah Ekor</label>
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="adjustQty(-1)" class="w-12 h-12 rounded-2xl bg-cream-dark hover:bg-forest hover:text-cream border border-cream-border font-bold text-xl transition-colors">−</button>
+                                <input type="number" id="calcQty" value="1" min="1" max="50" class="w-full text-center rounded-2xl border border-cream-border bg-cream-dark py-3 text-lg font-extrabold text-forest focus:outline-none focus:ring-2 focus:ring-forest">
+                                <button type="button" onclick="adjustQty(1)" class="w-12 h-12 rounded-2xl bg-cream-dark hover:bg-forest hover:text-cream border border-cream-border font-bold text-xl transition-colors">+</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-forest-soft/40 border border-forest/15 rounded-2xl p-3.5 text-xs text-forest flex items-start gap-2.5">
+                            <span class="font-bold text-sm">ℹ</span>
+                            <span>Harga sudah termasuk <strong>Gratis Titip Rawat & Pakan di Kandang</strong> hingga waktu pengambilan.</span>
+                        </div>
+                    </div>
+
+                    <!-- Hasil Ringkasan Estimasi -->
+                    <div class="lg:col-span-5 bg-cream-dark rounded-3xl p-6 border border-cream-border flex flex-col justify-between space-y-5">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Total Estimasi Biaya</span>
+                            <p id="calcTotalDisplay" class="font-serif text-3xl sm:text-4xl font-extrabold text-forest mt-1">Rp2.500.000</p>
+                            <p id="calcBreakdown" class="text-xs text-stone-600 mt-2">1 ekor × Rp2.500.000</p>
+                        </div>
+
+                        <button type="button" onclick="sendCalcToWhatsApp()" class="w-full inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-light text-cream font-bold py-3.5 px-5 rounded-2xl shadow-lg hover:shadow-xl transition-all text-sm">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                            Tanya & Pesan via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KONTAK & LOKASI KANDANG ==================== -->
+    <section id="kontak" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Kunjungi Kandang Kami</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">Lokasi & Kontak Resmi</h2>
+                <p class="text-stone-600 mt-3 text-sm sm:text-base">
+                    Silakan hubungi kami atau jadwalkan kunjungan survei langsung ke kandang <strong>RapliAmanahGoat</strong> untuk melihat dan memilih hewan secara langsung.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Kartu Info Kontak Kiri -->
+                <div class="lg:col-span-6 bg-cream-dark border border-cream-border rounded-3xl p-6 sm:p-8 space-y-6 shadow-sm">
+                    <h3 class="font-serif text-2xl font-bold text-forest">Informasi Peternakan</h3>
+
+                    <!-- WhatsApp -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-forest text-gold-light flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-stone-500">WhatsApp & Telepon</p>
+                            <a href="https://wa.me/6285377389232" target="_blank" rel="noopener noreferrer" class="text-base sm:text-lg font-bold text-forest hover:text-gold-dark transition-colors">
+                                0853-7738-9232
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-forest text-gold-light flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Email Resmi</p>
+                            <a href="mailto:rapliamanahgoat@gmail.com" class="text-base font-bold text-forest hover:text-gold-dark transition-colors break-all">
+                                rapliamanahgoat@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-forest text-gold-light flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Instagram</p>
+                            <a href="https://instagram.com/RapliAmanahGoat" target="_blank" rel="noopener noreferrer" class="text-base font-bold text-forest hover:text-gold-dark transition-colors">
+                                @RapliAmanahGoat
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Alamat Kandang -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-2xl bg-forest text-gold-light flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        </div>
+                        <div class="space-y-3">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Alamat Kandang</p>
+                                <p class="text-sm sm:text-base font-semibold text-stone-800 leading-relaxed mt-0.5">
+                                    Gg. Rame, Bangun Sari, Kec. Tj. Morawa, Kabupaten Deli Serdang, Sumatera Utara 20362
+                                </p>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=Gg.+Rame,+Bangun+Sari,+Kec.+Tj.+Morawa,+Kabupaten+Deli+Serdang,+Sumatera+Utara+20362"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 bg-forest hover:bg-forest-light text-cream font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                                Buka di Google Maps
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Jadwal Survei Kandang Kanan -->
+                <div class="lg:col-span-6 bg-cream-dark border border-cream-border rounded-3xl p-6 sm:p-8 shadow-sm">
+                    <h3 class="font-serif text-2xl font-bold text-forest mb-2">Jadwalkan Survei Kandang</h3>
+                    <p class="text-sm text-stone-600 mb-6">Isi formulir singkat berikut untuk konfirmasi kedatangan atau konsultasi stok kandang.</p>
+
+                    <form id="surveyForm" class="space-y-4">
+                        <div>
+                            <label for="visitorName" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Nama Lengkap</label>
+                            <input type="text" id="visitorName" required placeholder="Contoh: Ahmad Fauzi"
+                                   class="w-full rounded-2xl border border-cream-border bg-cream px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="surveyDate" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Rencana Tanggal Kunjungan</label>
+                                <input type="date" id="surveyDate" required
+                                       class="w-full rounded-2xl border border-cream-border bg-cream px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest">
+                            </div>
+                            <div>
+                                <label for="interestCategory" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Kebutuhan Ternak</label>
+                                <select id="interestCategory" class="w-full rounded-2xl border border-cream-border bg-cream px-4 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-forest">
+                                    <option value="Khusus Qurban (Rp1,5 - 3,5 Jt)">Khusus Qurban (Rp1,5 - 3,5 Jt)</option>
+                                    <option value="Indukan & Pedaging (Rp1,5 - 4,5 Jt)">Indukan & Pedaging (Rp1,5 - 4,5 Jt)</option>
+                                    <option value="Konsultasi & Lihat Semua Stok">Konsultasi & Lihat Semua Stok</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="visitorNote" class="block text-xs font-bold uppercase tracking-wider text-stone-600 mb-1.5">Catatan Tambahan</label>
+                            <textarea id="visitorNote" rows="3" placeholder="Tuliskan perkiraan jam kedatangan atau kriteria kambing/domba yang dicari..."
+                                      class="w-full rounded-2xl border border-cream-border bg-cream px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <button type="button" onclick="submitSurvey('whatsapp')"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-forest hover:bg-forest-light text-cream font-bold py-3.5 px-4 rounded-2xl shadow-md transition-all text-sm">
+                                Kirim via WhatsApp
+                            </button>
+                            <button type="button" onclick="submitSurvey('email')"
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-forest-dark font-bold py-3.5 px-4 rounded-2xl shadow-md transition-all text-sm">
+                                Kirim via Email
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-forest-dark text-cream/85 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+                <!-- Kolom Brand -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div id="footerLogoContainer" class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-gold/60 bg-[#16273B] flex items-center justify-center shrink-0">
+                            <!-- Emblem SVG dirender oleh JS -->
+                        </div>
+                        <div>
+                            <span class="font-serif font-bold text-xl text-cream block leading-none">
+                                Rapli<span class="text-gold-light">Amanah</span>Goat
+                            </span>
+                            <span class="text-xs text-gold-light/90 italic block mt-1">"Ternak Berkah, Amanah Disetiap Kambing"</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-cream/75 leading-relaxed max-w-md">
+                        Peternakan kambing dan domba terpercaya di Tanjung Morawa, Deli Serdang. Menyediakan hewan Qurban, indukan unggul, dan pedaging sehat dengan perawatan penuh amanah.
+                    </p>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div class="md:col-span-3 space-y-2.5">
+                    <h4 class="font-serif font-bold text-cream text-base mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#beranda" class="hover:text-gold-light transition-colors">Beranda</a></li>
+                        <li><a href="#keunggulan" class="hover:text-gold-light transition-colors">Keunggulan Kami</a></li>
+                        <li><a href="#katalog" class="hover:text-gold-light transition-colors">Katalog Kambing & Domba</a></li>
+                        <li><a href="#kalkulator" class="hover:text-gold-light transition-colors">Kalkulator Estimasi Biaya</a></li>
+                        <li><a href="#kontak" class="hover:text-gold-light transition-colors">Lokasi & Kontak</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak Singkat -->
+                <div class="md:col-span-4 space-y-2.5 text-sm">
+                    <h4 class="font-serif font-bold text-cream text-base mb-3">Hubungi Kami</h4>
+                    <p><strong class="text-gold-light">WhatsApp:</strong> <a href="https://wa.me/6285377389232" target="_blank" rel="noopener noreferrer" class="hover:underline">0853-7738-9232</a></p>
+                    <p><strong class="text-gold-light">Email:</strong> <a href="mailto:rapliamanahgoat@gmail.com" class="hover:underline">rapliamanahgoat@gmail.com</a></p>
+                    <p><strong class="text-gold-light">Instagram:</strong> <a href="https://instagram.com/RapliAmanahGoat" target="_blank" rel="noopener noreferrer" class="hover:underline">@RapliAmanahGoat</a></p>
+                    <p class="text-xs text-cream/75 pt-1 leading-relaxed">
+                        Gg. Rame, Bangun Sari, Kec. Tj. Morawa, Kabupaten Deli Serdang, Sumatera Utara 20362
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/60 gap-3">
+                <p>&copy; 2026 RapliAmanahGoat. Seluruh Hak Cipta Dilindungi.</p>
+                <p>Ternak Berkah, Amanah Disetiap Kambing</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/6285377389232?text=Assalamualaikum%20RapliAmanahGoat,%20saya%20ingin%20bertanya%20tentang%20kambing/domba."
+       target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp RapliAmanahGoat"
+       class="fixed bottom-5 right-5 z-50 bg-[#25D366] hover:bg-[#1ebe5d] text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl flex items-center gap-2.5 transition-transform hover:scale-105">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        <span class="hidden sm:inline font-bold text-sm">WhatsApp Kami</span>
+    </a>
+
+    <!-- ==================== SCRIPT UTAMA ==================== -->
+    <script>
+        // 1. Emblem SVG Bawaan (Bulat Biru Tua-Emas dengan Peternak & Kambing Putih + Pita)
+        const DEFAULT_LOGO_SVG = `<img src="images/logo.jpg" alt="Logo RapliAmanahGoat" class="w-full h-full object-cover">`;
+
+        // 2. Data Katalog 7 Kambing & Domba Lengkap dengan Ilustrasi SVG Unik
+        const CATALOG_ITEMS = [
+            {
+                id: 'goat-1',
+                img: 'images/goat-1.jpg',
+                name: 'Kambing Pejantan Tanduk Gagah',
+                category: 'qurban',
+                categoryLabel: 'Khusus Qurban',
+                ageGroup: 'mature',
+                ageText: '2,5 Tahun',
+                price: 3500000,
+                priceFormatted: 'Rp3.500.000',
+                desc: 'Pejantan tangguh bertanduk kokoh, bulu putih bersih, postur tinggi tegap, dan sudah poel sempurna sesuai syariat Qurban.',
+                svg: `<svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#E8DFCA"/>
+                    <rect y="185" width="400" height="75" fill="#8D6E63"/>
+                    <g stroke="#6D4C41" stroke-width="4"><line x1="0" y1="60" x2="400" y2="60"/><line x1="0" y1="120" x2="400" y2="120"/><line x1="70" y1="0" x2="70" y2="190"/><line x1="330" y1="0" x2="330" y2="190"/></g>
+                    <!-- Badan & Kaki Pejantan -->
+                    <rect x="145" y="165" width="14" height="55" rx="6" fill="#F5F2EB"/>
+                    <rect x="245" y="165" width="14" height="55" rx="6" fill="#F5F2EB"/>
+                    <ellipse cx="205" cy="142" rx="75" ry="44" fill="#FFFDF9" stroke="#D6CFC2" stroke-width="2"/>
+                    <!-- Tanduk Melengkung Gagah -->
+                    <path d="M132 92 Q105 45 152 38" stroke="#6D4C41" stroke-width="11" stroke-linecap="round" fill="none"/>
+                    <path d="M148 92 Q132 45 178 42" stroke="#8D6E63" stroke-width="10" stroke-linecap="round" fill="none"/>
+                    <!-- Kepala & Janggut -->
+                    <ellipse cx="136" cy="112" rx="28" ry="34" fill="#FFFDF9" stroke="#D6CFC2" stroke-width="2"/>
+                    <ellipse cx="105" cy="112" rx="16" ry="7" transform="rotate(-20 105 112)" fill="#F5E6D3"/>
+                    <path d="M128 144 L134 172 L144 144 Z" fill="#EFEBE9"/>
+                    <circle cx="126" cy="105" r="4" fill="#2B1E16"/>
+                    <ellipse cx="122" cy="132" rx="8" ry="5" fill="#F4A29E"/>
+                </svg>`
+            },
+            {
+                id: 'goat-2',
+                img: 'images/goat-2.jpg',
+                name: 'Domba Putih Berbulu Lebat',
+                category: 'qurban',
+                categoryLabel: 'Khusus Qurban',
+                ageGroup: 'young',
+                ageText: '1,5 Tahun',
+                price: 2500000,
+                priceFormatted: 'Rp2.500.000',
+                desc: 'Domba jantan berbulu wol tebal dan bersih, badan berisi, nafsu makan sangat baik, ideal untuk Qurban keluarga.',
+                svg: `<svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#D8E2DC"/>
+                    <rect y="185" width="400" height="75" fill="#7F5539"/>
+                    <rect x="148" y="168" width="13" height="52" rx="6" fill="#EDE0D4"/>
+                    <rect x="242" y="168" width="13" height="52" rx="6" fill="#EDE0D4"/>
+                    <!-- Bulu Wol Lebat -->
+                    <g fill="#FAF7F2" stroke="#D6CCC2" stroke-width="2">
+                        <circle cx="165" cy="135" r="34"/><circle cx="205" cy="130" r="38"/><circle cx="245" cy="138" r="33"/>
+                        <circle cx="185" cy="155" r="32"/><circle cx="225" cy="155" r="32"/>
+                    </g>
+                    <!-- Kepala Domba -->
+                    <ellipse cx="128" cy="118" rx="26" ry="30" fill="#FFFDF9" stroke="#D6CCC2" stroke-width="2"/>
+                    <circle cx="128" cy="94" r="18" fill="#FAF7F2"/>
+                    <ellipse cx="98" cy="116" rx="14" ry="6" transform="rotate(-15 98 116)" fill="#F5E6D3"/>
+                    <ellipse cx="156" cy="116" rx="14" ry="6" transform="rotate(15 156 116)" fill="#F5E6D3"/>
+                    <circle cx="118" cy="114" r="3.8" fill="#2B1E16"/>
+                    <circle cx="138" cy="114" r="3.8" fill="#2B1E16"/>
+                    <ellipse cx="128" cy="134" rx="7" ry="4.5" fill="#F4A29E"/>
+                </svg>`
+            },
+            {
+                id: 'goat-3',
+                img: 'images/goat-3.jpg',
+                name: 'Domba Putih Lincah Sehat',
+                category: 'qurban',
+                categoryLabel: 'Khusus Qurban',
+                ageGroup: 'young',
+                ageText: '1,5 Tahun',
+                price: 1850000,
+                priceFormatted: 'Rp1.850.000',
+                desc: 'Domba putih aktif dengan postur proporsional, terawat di kandang panggung bersih, memenuhi syarat sah Qurban dengan harga ekonomis.',
+                svg: `<svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#CDEAC0"/>
+                    <rect y="185" width="400" height="75" fill="#9C6644"/>
+                    <rect x="155" y="168" width="12" height="50" rx="5" fill="#F5EBE0"/>
+                    <rect x="238" y="168" width="12" height="50" rx="5" fill="#F5EBE0"/>
+                    <ellipse cx="202" cy="142" rx="64" ry="38" fill="#FFFDF9" stroke="#D5BDaf" stroke-width="2"/>
+                    <ellipse cx="136" cy="116" rx="24" ry="28" fill="#FFFDF9" stroke="#D5BDaf" stroke-width="2"/>
+                    <ellipse cx="108" cy="114" rx="13" ry="5.5" transform="rotate(-12 108 114)" fill="#F5E6D3"/>
+                    <ellipse cx="162" cy="114" rx="13" ry="5.5" transform="rotate(12 162 114)" fill="#F5E6D3"/>
+                    <circle cx="127" cy="112" r="3.5" fill="#2B1E16"/>
+                    <circle cx="145" cy="112" r="3.5" fill="#2B1E16"/>
+                    <ellipse cx="136" cy="130" rx="6.5" ry="4" fill="#F4A29E"/>
+                </svg>`
+            },
+            {
+                id: 'goat-4',
+                img: 'images/goat-4.jpg',
+                name: 'Domba Muda Siap Qurban',
+                category: 'qurban',
+                categoryLabel: 'Khusus Qurban',
+                ageGroup: 'young',
+                ageText: '1 Tahun',
+                price: 1500000,
+                priceFormatted: 'Rp1.500.000',
+                desc: 'Domba muda usia genap 1 tahun (masuk syarat minimal domba Qurban), sehat, lincah, dan dibesarkan dengan pakan hijauan alami.',
+                svg: `<svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#E9EDC9"/>
+                    <rect y="185" width="400" height="75" fill="#7F5539"/>
+                    <path d="M20 215 Q55 170 85 215 Z" fill="#52B788"/>
+                    <path d="M310 215 Q345 165 380 215 Z" fill="#40916C"/>
+                    <rect x="160" y="170" width="11" height="46" rx="5" fill="#F5EBE0"/>
+                    <rect x="234" y="170" width="11" height="46" rx="5" fill="#F5EBE0"/>
+                    <ellipse cx="200" cy="146" rx="58" ry="34" fill="#FFFDF9" stroke="#D6CCC2" stroke-width="2"/>
+                    <ellipse cx="142" cy="122" rx="22" ry="25" fill="#FFFDF9" stroke="#D6CCC2" stroke-width="2"/>
+                    <ellipse cx="116" cy="120" rx="12" ry="5" transform="rotate(-15 116 120)" fill="#F5E6D3"/>
+                    <circle cx="134" cy="118" r="3.5" fill="#2B1E16"/>
+                    <ellipse cx="136" cy="135" rx="6" ry="3.8" fill="#F4A29E"/>
+                </svg>`
+            },
+            {
+                id: 'goat-5',
+                img: 'images/goat-5.jpg',
+                name: 'Indukan Domba Super + Anak Kembar',
+                category: 'reguler',
+                categoryLabel: 'Indukan & Pedaging',
+                ageGroup: 'mature',
+                ageText: '4 Tahun',
+                price: 4500000,
+                priceFormatted: 'Rp4.500.000',
+                desc: 'Paket investasi ternak terbaik: indukan domba produktif berbobot besar lengkap bersama 2 ekor anak (cempe) kembar yang sehat.',
+                svg: `<svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#F4EFE6"/>
+                    <rect y="185" width="400" height="75" fill="#6F4E37"/>
+                    <!-- Indukan Besar -->
+                    <rect x="135" y="162" width="14" height="54" rx="6" fill="#DDB892"/>
+                    <rect x="255" y="162" width="14" height="54" rx="6" fill="#DDB892"/>
+                    <ellipse cx="205" cy="132" rx="82" ry="46" fill="#D4A373" stroke="#9C6644" stroke-width="2"/>
+                    <ellipse cx="116" cy="108" rx="26" ry="30" fill="#2B2D42"/>
+                    <path d="M112 82 L120 82 L116 128 Z" fill="#FFFDF9"/>
+                    <circle cx="107" cy="104" r="3.5" fill="#FFFDF9"/>
+                    <!-- 2 Anak Kembar -->
+                    <ellipse cx="182" cy="182" rx="28" ry="16" fill="#FFFDF9" stroke="#D6CCC2" stroke-width="1.5"/>
+                    <circle cx="155" cy="172" r="11" fill="#FFFDF9"/>
+                    <ellipse cx="242" cy="184" rx="28" ry="16" fill="#FFFDF9" stroke="#D6CCC2" stroke-width="1.5"/>
+                    <circle cx="215" cy="174" r="11" fill="#FFFDF9"/>
+                </svg>`
+            },
+            {
+                id: 'goat-6',
+                img: 'images/goat-6.jpg',
+                name: 'Kambing Peranakan Etawa (PE) Putih Super',
+                category: 'reguler',
+                categoryLabel: 'Indukan & Pedaging',
+                ageGroup: 'mature',
+                ageText: '3 Tahun',
+                price: 4000000,
+                priceFormatted: 'Rp4.000.000',
+                desc: 'Kambing Peranakan Etawa (PE) postur tinggi besar dengan ciri khas telinga panjang menjuntai dan bulu putih mulus terawat.',
+                svg: `<svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#E6CCB2"/>
+                    <rect y="185" width="400" height="75" fill="#7F5539"/>
+                    <rect x="145" y="158" width="13" height="62" rx="6" fill="#FFFDF9"/>
+                    <rect x="252" y="158" width="13" height="62" rx="6" fill="#FFFDF9"/>
+                    <ellipse cx="205" cy="134" rx="74" ry="42" fill="#FFFDF9" stroke="#D6CCC2" stroke-width="2"/>
+                    <!-- Kepala PE & Telinga Panjang Menjuntai -->
+                    <ellipse cx="126" cy="96" rx="24" ry="30" fill="#FFFDF9" stroke="#D6CCC2" stroke-width="2"/>
+                    <path d="M114 96 Q98 135 112 158 Q122 140 120 102 Z" fill="#F4A29E" stroke="#D6CCC2" stroke-width="1.5"/>
+                    <circle cx="118" cy="90" r="3.5" fill="#2B1E16"/>
+                    <ellipse cx="112" cy="116" rx="7" ry="4.5" fill="#F4A29E"/>
+                </svg>`
+            },
+            {
+                id: 'goat-7',
+                img: 'images/goat-7.jpg',
+                name: 'Domba Pedaging Gemuk Pakan Hijauan',
+                category: 'reguler',
+                categoryLabel: 'Indukan & Pedaging',
+                ageGroup: 'young',
+                ageText: '2 Tahun',
+                price: 2750000,
+                priceFormatted: 'Rp2.750.000',
+                desc: 'Domba pedaging berbobot padat hasil penggemukan pakan hijauan segar dan konsentrat alami, cocok untuk kebutuhan konsumsi maupun acara.',
+                svg: `<svg viewBox="0 0 400 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="400" height="260" fill="#D8F3DC"/>
+                    <rect y="185" width="400" height="75" fill="#8D6E63"/>
+                    <!-- Daun Hijauan -->
+                    <path d="M85 142 Q65 125 95 120 Q105 135 85 142 Z" fill="#2D6A4F"/>
+                    <rect x="150" y="165" width="14" height="52" rx="6" fill="#EDE0D4"/>
+                    <rect x="245" y="165" width="14" height="52" rx="6" fill="#EDE0D4"/>
+                    <ellipse cx="204" cy="140" rx="72" ry="42" fill="#F5EBE0" stroke="#D5BDaf" stroke-width="2"/>
+                    <ellipse cx="132" cy="116" rx="25" ry="29" fill="#FFFDF9" stroke="#D5BDaf" stroke-width="2"/>
+                    <ellipse cx="104" cy="114" rx="13" ry="5.5" transform="rotate(-15 104 114)" fill="#F5E6D3"/>
+                    <circle cx="123" cy="112" r="3.8" fill="#2B1E16"/>
+                    <ellipse cx="122" cy="132" rx="7" ry="4.5" fill="#F4A29E"/>
+                </svg>`
+            }
+        ];
+
+        // State Aplikasi
+        let activeCategory = 'all';
+        let activeAge = 'all';
+        let activeGoatUploadId = null;
+
+        // Helper Notifikasi Toast
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 3200);
+        }
+
+        // Helper Kompresi Gambar Aman sebelum disimpan ke localStorage
+        function compressImageFile(file, maxDim, quality, callback) {
+            const reader = new FileReader();
+            reader.onerror = () => showToast('Gagal membaca file gambar.');
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onerror = () => showToast('Format gambar tidak didukung.');
+                img.onload = function() {
+                    try {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                        callback(dataUrl);
+                    } catch (err) {
+                        callback(e.target.result);
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Manajemen Logo (localStorage: 'rapli_amanah_logo')
+        function renderLogo() {
+            let savedLogo = null;
+            try {
+                savedLogo = localStorage.getItem('rapli_amanah_logo');
+            } catch (e) {}
+
+            const containers = ['navLogoContainer', 'heroLogoContainer', 'footerLogoContainer'];
+            containers.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (savedLogo) {
+                    el.innerHTML = `<img src="${savedLogo}" alt="Logo RapliAmanahGoat" class="w-full h-full object-cover">`;
+                } else {
+                    el.innerHTML = DEFAULT_LOGO_SVG;
+                }
+            });
+
+            const btnResetLogo = document.getElementById('btnResetLogo');
+            if (btnResetLogo) {
+                if (savedLogo) {
+                    btnResetLogo.classList.remove('hidden');
+                } else {
+                    btnResetLogo.classList.add('hidden');
+                }
+            }
+        }
+
+        function triggerLogoUpload() {
+            const input = document.getElementById('logoFileInput');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function resetLogo() {
+            try {
+                localStorage.removeItem('rapli_amanah_logo');
+            } catch (e) {}
+            renderLogo();
+            showToast('Logo dikembalikan ke emblem bawaan.');
+        }
+
+        document.getElementById('logoFileInput').addEventListener('change', function(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 450, 0.85, function(dataUrl) {
+                try {
+                    localStorage.setItem('rapli_amanah_logo', dataUrl);
+                    renderLogo();
+                    showToast('Logo berhasil diperbarui dan disimpan!');
+                } catch (err) {
+                    showToast('Ukuran gambar terlalu besar untuk penyimpanan browser.');
+                }
+            });
+        });
+
+        // Manajemen Foto Katalog Kambing (localStorage: 'rapli_amanah_goats')
+        function getSavedGoats() {
+            try {
+                const raw = localStorage.getItem('rapli_amanah_goats');
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function triggerGoatUpload(goatId) {
+            activeGoatUploadId = goatId;
+            const input = document.getElementById('goatFileInput');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function resetGoatPhoto(goatId) {
+            try {
+                const saved = getSavedGoats();
+                delete saved[goatId];
+                localStorage.setItem('rapli_amanah_goats', JSON.stringify(saved));
+            } catch (e) {}
+            renderCatalog();
+            showToast('Foto kartu dikembalikan ke ilustrasi awal.');
+        }
+
+        document.getElementById('goatFileInput').addEventListener('change', function(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file || !activeGoatUploadId) return;
+            const targetId = activeGoatUploadId;
+            compressImageFile(file, 640, 0.78, function(dataUrl) {
+                try {
+                    const saved = getSavedGoats();
+                    saved[targetId] = dataUrl;
+                    localStorage.setItem('rapli_amanah_goats', JSON.stringify(saved));
+                    renderCatalog();
+                    showToast('Foto asli ternak berhasil diunggah!');
+                } catch (err) {
+                    showToast('Memori browser penuh. Gunakan foto dengan resolusi lebih kecil.');
+                }
+            });
+        });
+
+        // Render Katalog 7 Ternak
+        function renderCatalog() {
+            const grid = document.getElementById('catalogGrid');
+            const emptyState = document.getElementById('emptyFilterState');
+            if (!grid) return;
+
+            const savedGoats = getSavedGoats();
+            const filtered = CATALOG_ITEMS.filter(item => {
+                const matchCat = activeCategory === 'all' || item.category === activeCategory;
+                const matchAge = activeAge === 'all' || item.ageGroup === activeAge;
+                return matchCat && matchAge;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const customImg = savedGoats[item.id] || item.img;
+                const badgeClass = item.category === 'qurban'
+                    ? 'bg-forest text-gold-light'
+                    : 'bg-gold text-forest-dark';
+                const waText = encodeURIComponent(
+                    `Assalamualaikum RapliAmanahGoat, saya tertarik memesan:\n• Ternak: ${item.name}\n• Kategori: ${item.categoryLabel}\n• Umur: ${item.ageText}\n• Harga: ${item.priceFormatted}\nApakah stoknya masih tersedia?`
+                );
+
+                return `
+                <article class="bg-cream-dark rounded-3xl overflow-hidden border border-cream-border shadow-sm hover:shadow-xl transition-all flex flex-col justify-between group">
+                    <div>
+                        <!-- Area Gambar / Ilustrasi -->
+                        <div class="relative h-56 bg-stone-200 overflow-hidden">
+                            ${customImg
+                                ? `<img src="${customImg}" alt="${item.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
+                                : `<div class="w-full h-full group-hover:scale-105 transition-transform duration-500">${item.svg}</div>`
+                            }
+                            <!-- Badge Kategori & Umur -->
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                                <span class="${badgeClass} text-[11px] font-bold px-3 py-1 rounded-full shadow">
+                                    ${item.categoryLabel}
+                                </span>
+                                <span class="bg-cream/95 text-forest text-[11px] font-extrabold px-3 py-1 rounded-full shadow border border-cream-border">
+                                    Umur: ${item.ageText}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Kontrol Upload Foto Asli & Reset -->
+                        <div class="admin-only px-5 pt-3 flex items-center justify-between gap-2">
+                            <button type="button" onclick="triggerGoatUpload('${item.id}')"
+                                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-forest hover:text-gold-dark bg-cream px-3 py-1.5 rounded-full border border-cream-border shadow-xs transition-colors">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                Upload Foto Asli
+                            </button>
+                            ${savedGoats[item.id] ? `
+                            <button type="button" onclick="resetGoatPhoto('${item.id}')"
+                                    class="text-xs font-semibold text-red-700 hover:underline px-2 py-1">
+                                Reset
+                            </button>` : ''}
+                        </div>
+
+                        <!-- Detail Info -->
+                        <div class="p-5 pt-3 space-y-2">
+                            <h3 class="font-serif text-xl font-bold text-forest leading-snug">${item.name}</h3>
+                            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">${item.desc}</p>
+                        </div>
+                    </div>
+
+                    <!-- Harga & Tombol Pesan -->
+                    <div class="px-5 pb-5 pt-3 border-t border-cream-border/80 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="block text-[11px] font-semibold text-stone-500 uppercase">Harga Kandang</span>
+                            <span class="font-serif text-xl font-extrabold text-forest">${item.priceFormatted}</span>
+                        </div>
+                        <a href="https://wa.me/6285377389232?text=${waText}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-1.5 bg-forest hover:bg-forest-light text-cream font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow transition-all">
+                            Pesan via WhatsApp
+                        </a>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        // Event Filter Kategori & Umur
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                activeCategory = this.getAttribute('data-cat');
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-forest', 'text-cream', 'shadow-sm');
+                    b.classList.add('bg-cream', 'text-stone-700', 'border', 'border-cream-border');
+                });
+                this.classList.add('active', 'bg-forest', 'text-cream', 'shadow-sm');
+                this.classList.remove('bg-cream', 'text-stone-700', 'border', 'border-cream-border');
+                renderCatalog();
+            });
+        });
+
+        document.querySelectorAll('.age-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                activeAge = this.getAttribute('data-age');
+                document.querySelectorAll('.age-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-gold', 'text-forest-dark', 'font-bold', 'shadow-sm');
+                    b.classList.add('bg-cream', 'text-stone-700', 'font-semibold', 'border', 'border-cream-border');
+                });
+                this.classList.add('active', 'bg-gold', 'text-forest-dark', 'font-bold', 'shadow-sm');
+                this.classList.remove('bg-cream', 'text-stone-700', 'font-semibold', 'border', 'border-cream-border');
+                renderCatalog();
+            });
+        });
+
+        function resetFilters() {
+            activeCategory = 'all';
+            activeAge = 'all';
+            document.querySelector('.cat-btn[data-cat="all"]').click();
+            document.querySelector('.age-btn[data-age="all"]').click();
+        }
+
+        // Kalkulator Estimasi Biaya
+        function formatRupiah(num) {
+            return 'Rp' + num.toLocaleString('id-ID');
+        }
+
+        function updateCalculator() {
+            const tierSelect = document.getElementById('calcTier');
+            const qtyInput = document.getElementById('calcQty');
+            const totalEl = document.getElementById('calcTotalDisplay');
+            const breakdownEl = document.getElementById('calcBreakdown');
+            if (!tierSelect || !qtyInput || !totalEl || !breakdownEl) return;
+
+            const unitPrice = parseInt(tierSelect.value, 10) || 2500000;
+            let qty = parseInt(qtyInput.value, 10);
+            if (isNaN(qty) || qty < 1) qty = 1;
+            if (qty > 50) qty = 50;
+
+            const total = unitPrice * qty;
+            totalEl.textContent = formatRupiah(total);
+            breakdownEl.textContent = `${qty} ekor × ${formatRupiah(unitPrice)}`;
+        }
+
+        function adjustQty(delta) {
+            const qtyInput = document.getElementById('calcQty');
+            if (!qtyInput) return;
+            let current = parseInt(qtyInput.value, 10) || 1;
+            current = Math.min(50, Math.max(1, current + delta));
+            qtyInput.value = current;
+            updateCalculator();
+        }
+
+        function sendCalcToWhatsApp() {
+            const tierSelect = document.getElementById('calcTier');
+            const qtyInput = document.getElementById('calcQty');
+            const selectedOption = tierSelect.options[tierSelect.selectedIndex];
+            const label = selectedOption.getAttribute('data-label') || selectedOption.text;
+            const unitPrice = parseInt(tierSelect.value, 10);
+            const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+            const total = unitPrice * qty;
+
+            const text = encodeURIComponent(
+                `Assalamualaikum RapliAmanahGoat, saya ingin menanyakan ketersediaan dari simulasi kalkulator:\n• Pilihan: ${label}\n• Jumlah: ${qty} ekor\n• Estimasi Total: ${formatRupiah(total)}\nMohon informasi jadwal untuk survei ke kandang.`
+            );
+            window.open(`https://wa.me/6285377389232?text=${text}`, '_blank', 'noopener,noreferrer');
+        }
+
+        document.getElementById('calcTier').addEventListener('change', updateCalculator);
+        document.getElementById('calcQty').addEventListener('input', updateCalculator);
+
+        // Formulir Survei Kandang (WhatsApp / Email)
+        function submitSurvey(channel) {
+            const name = document.getElementById('visitorName').value.trim();
+            const date = document.getElementById('surveyDate').value;
+            const category = document.getElementById('interestCategory').value;
+            const note = document.getElementById('visitorNote').value.trim();
+
+            if (!name || !date) {
+                showToast('Mohon isi Nama Lengkap dan Tanggal Kunjungan terlebih dahulu.');
+                return;
+            }
+
+            const messageBody =
+                `Assalamualaikum RapliAmanahGoat,\n` +
+                `Saya ingin menjadwalkan survei kandang:\n` +
+                `• Nama: ${name}\n` +
+                `• Tanggal Kunjungan: ${date}\n` +
+                `• Kebutuhan: ${category}\n` +
+                `• Catatan: ${note || '-'}`;
+
+            if (channel === 'whatsapp') {
+                window.open(`https://wa.me/6285377389232?text=${encodeURIComponent(messageBody)}`, '_blank', 'noopener,noreferrer');
+            } else {
+                const subject = encodeURIComponent(`Jadwal Survei Kandang - ${name}`);
+                window.location.href = `mailto:rapliamanahgoat@gmail.com?subject=${subject}&body=${encodeURIComponent(messageBody)}`;
+            }
+        }
+
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // Inisialisasi Halaman Saat Dimuat
+        function syncAdmin(){document.body.classList.toggle('admin-mode',location.hash==='#admin');}
+        window.addEventListener('hashchange',syncAdmin);
+        document.addEventListener('DOMContentLoaded', function() {
+            syncAdmin();
+            renderLogo();
+            renderCatalog();
+            updateCalculator();
+        });
+    </script>
+</div>
+
+</body></html>
